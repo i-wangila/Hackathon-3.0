@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Wellness Check Mental Health Center{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="min-height: 60vh;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Get in Touch</h1>
+            <p class="hero-subtitle">We're here to help you on your mental wellness journey. Reach out to us today.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h2 class="section-title">Contact Information</h2>
+                <p class="section-subtitle">Get in touch with us through any of these channels</p>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-map-marker-alt fa-lg"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Our Location</h6>
+                                <p class="mb-0 text-muted">GreyPark Buildings<br>Eastern Bypass Rd<br>Utawala, Nairobi<br>Kenya</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-phone fa-lg"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Phone Number</h6>
+                                <p class="mb-0">
+                                    <a href="tel:+254740109195" class="text-decoration-none">+254 740 109 195</a><br>
+                                    <small class="text-muted">Main Office</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-envelope fa-lg"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Email Address</h6>
+                                <p class="mb-0">
+                                    <a href="mailto:info@wellnesscheck.com" class="text-decoration-none">info@wellnesscheck.com</a><br>
+                                    <small class="text-muted">General Inquiries</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-clock fa-lg"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Office Hours</h6>
+                                <p class="mb-0">
+                                    Monday - Friday<br>
+                                    8:00 AM - 6:00 PM<br>
+                                    <small class="text-muted">By appointment</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5">
+                    <h5 class="text-primary mb-3">Emergency Support</h5>
+                    <p class="mb-3">If you're experiencing a mental health crisis, please don't hesitate to reach out for immediate support.</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-phone text-danger me-2"></i>
+                        <strong>Crisis Hotline: +254 740 109 195</strong>
+                    </div>
+                    <p class="text-muted small">Available 24/7 for emergency situations</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-primary mb-4">Send Us a Message</h3>
+                        
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">Subject *</label>
+                                    <select class="form-select" id="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="appointment">Book Appointment</option>
+                                        <option value="pricing">Pricing Information</option>
+                                        <option value="insurance">Insurance Questions</option>
+                                        <option value="corporate">Corporate Wellness</option>
+                                        <option value="crisis">Crisis Support</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" rows="5" required placeholder="Please describe how we can help you..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="privacy" required>
+                                        <label class="form-check-label" for="privacy">
+                                            I agree to the <a href="#" class="text-decoration-none">Privacy Policy</a> and consent to being contacted regarding my inquiry.
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Find Us</h2>
+        <p class="section-subtitle">Visit our center in the heart of Nairobi</p>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div class="bg-secondary text-white p-4 text-center">
+                            <h5 class="mb-2">GreyPark Buildings</h5>
+                            <p class="mb-0">Eastern Bypass Road, Utawala, Nairobi, Kenya</p>
+                        </div>
+                        <div class="p-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary">Getting Here</h6>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-bus me-2"></i>Matatu routes: 11, 12, 13</li>
+                                        <li class="mb-2"><i class="fas fa-car me-2"></i>Ample parking available</li>
+                                        <li class="mb-2"><i class="fas fa-wheelchair me-2"></i>Wheelchair accessible</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary">Nearby Landmarks</h6>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-building me-2"></i>Utawala Shopping Centre</li>
+                                        <li class="mb-2"><i class="fas fa-hospital me-2"></i>Utawala Medical Centre</li>
+                                        <li class="mb-2"><i class="fas fa-graduation-cap me-2"></i>Utawala Academy</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Quick answers to common questions about our services</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="accordion" id="faqAccordion1">
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="faq1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                                How do I book my first appointment?
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse" aria-labelledby="faq1" data-bs-parent="#faqAccordion1">
+                            <div class="accordion-body">
+                                You can book your first appointment by calling us at +254 740 109 195, filling out our contact form, or visiting our center during office hours. We'll schedule an initial consultation to discuss your needs.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="faq2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                What should I bring to my first session?
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#faqAccordion1">
+                            <div class="accordion-body">
+                                For your first session, please bring a valid ID, insurance information (if applicable), and any relevant medical records. You may also want to write down your concerns and goals for therapy.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="faq3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                Do you accept insurance?
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#faqAccordion1">
+                            <div class="accordion-body">
+                                Yes, we accept most major insurance plans including NHIF. We can help you verify your coverage and assist with claims processing. Contact us to check your specific insurance benefits.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="accordion" id="faqAccordion2">
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="faq4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                How long are therapy sessions?
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="faq4" data-bs-parent="#faqAccordion2">
+                            <div class="accordion-body">
+                                Individual therapy sessions are typically 50 minutes, family therapy sessions are 75-90 minutes, and group therapy sessions are 90 minutes. Initial consultations may be longer to allow for comprehensive assessment.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="faq5">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="faq5" data-bs-parent="#faqAccordion2">
+                            <div class="accordion-body">
+                                We accept cash, mobile money (M-Pesa, Airtel Money), credit/debit cards, and bank transfers. All payments are processed securely through Intasend. We also offer payment plans for longer-term treatment.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="faq6">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">
+                                Is my information confidential?
+                            </button>
+                        </h2>
+                        <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="faq6" data-bs-parent="#faqAccordion2">
+                            <div class="accordion-body">
+                                Absolutely. We maintain strict confidentiality in accordance with professional ethics and Kenyan law. Your personal information and therapy sessions are completely private, with limited exceptions for safety concerns.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="section-title text-white">Ready to Start Your Journey?</h2>
+        <p class="section-subtitle text-white opacity-75">Take the first step towards better mental health today</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="tel:+254740109195" class="btn btn-accent btn-lg">
+                <i class="fas fa-phone me-2"></i>Call Us Now
+            </a>
+            <a href="{{ url_for('pricing') }}" class="btn btn-outline-accent btn-lg">
+                <i class="fas fa-tags me-2"></i>View Pricing
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+    };
+    
+    // Here you would send the form data to your backend
+    // For now, we'll show a success message
+    alert('Thank you for your message! We will get back to you within 24 hours.');
+    
+    // Reset form
+    document.getElementById('contactForm').reset();
+});
+
+// Check if there's a topic parameter in the URL
+const urlParams = new URLSearchParams(window.location.search);
+const topic = urlParams.get('topic');
+
+if (topic) {
+    // Pre-select the appropriate subject
+    const subjectSelect = document.getElementById('subject');
+    if (subjectSelect) {
+        subjectSelect.value = topic;
+    }
+}
+</script>
+{% endblock %}

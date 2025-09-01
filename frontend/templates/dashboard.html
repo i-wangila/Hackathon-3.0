@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Wellness Check{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card bg-gradient-primary text-white">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h2 class="mb-2">
+                                    <i class="fas fa-user-circle me-2"></i>
+                                    Welcome back, {{ current_user.username }}!
+                                </h2>
+                                <p class="mb-0">Track your wellness journey and connect with professionals who can help.</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <div class="display-6">
+                                    <i class="fas fa-heartbeat"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-journal-whills"></i>
+                        </div>
+                        <h5 class="card-title">Mood Journal</h5>
+                        <p class="card-text">Track your daily emotions and get AI-powered insights into your mood patterns.</p>
+                        <a href="{{ url_for('mood_journal') }}" class="btn btn-primary">
+                            <i class="fas fa-edit me-2"></i>Write Entry
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h5 class="card-title">Wellness Assessment</h5>
+                        <p class="card-text">Take a quick assessment to get personalized recommendations and connect with professionals.</p>
+                        <a href="{{ url_for('wellness_assessment') }}" class="btn btn-primary">
+                            <i class="fas fa-play me-2"></i>Start Assessment
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h5 class="card-title">Service Providers</h5>
+                        <p class="card-text">Browse and connect with qualified mental health professionals and wellness coaches.</p>
+                        <a href="{{ url_for('providers') }}" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Find Providers
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Recent Mood Entries
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_entries %}
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Entry Preview</th>
+                                            <th>Mood</th>
+                                            <th>Confidence</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for entry in recent_entries %}
+                                        <tr>
+                                            <td>{{ entry.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                            <td>{{ entry.content[:50] }}...</td>
+                                            <td>
+                                                <span class="badge badge-primary">{{ entry.sentiment }}</span>
+                                            </td>
+                                            <td>{{ "%.1f"|format(entry.confidence * 100) }}%</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-journal-whills fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">No mood entries yet</h5>
+                                <p class="text-muted">Start tracking your mood to see your patterns here.</p>
+                                <a href="{{ url_for('mood_journal') }}" class="btn btn-primary">
+                                    <i class="fas fa-plus me-2"></i>Write Your First Entry
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            Quick Stats
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <div class="p-3 bg-light rounded">
+                                    <h4 class="text-primary mb-1">{{ total_entries }}</h4>
+                                    <small class="text-muted">Total Entries</small>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="p-3 bg-light rounded">
+                                    <h4 class="text-success mb-1">{{ avg_mood }}</h4>
+                                    <small class="text-muted">Avg Mood</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h6 class="mb-3">Quick Actions</h6>
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('mood_journal') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-edit me-2"></i>New Journal Entry
+                            </a>
+                            <a href="{{ url_for('wellness_assessment') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-clipboard-check me-2"></i>Take Assessment
+                            </a>
+                            <a href="{{ url_for('providers') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-user-md me-2"></i>Find Provider
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

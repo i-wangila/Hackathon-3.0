@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+
+{% block title %}Wellness Assessment - WellnessConnect{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-clipboard-list me-2"></i>
+                    Wellness Assessment
+                </h4>
+            </div>
+            <div class="card-body">
+                <p class="lead text-center mb-4">
+                    Take this quick assessment to help us understand your wellness needs and connect you with the right professionals.
+                </p>
+                
+                <form id="assessmentForm">
+                    <div id="questionContainer">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button type="button" id="nextBtn" class="btn btn-primary">
+                            Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button type="submit" id="submitBtn" class="btn btn-success" style="display: none;">
+                            <i class="fas fa-paper-plane me-2"></i>Get Recommendations
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4" id="resultsSection" style="display: none;">
+    <div class="col-lg-10 mx-auto">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Assessment Results
+                </h4>
+            </div>
+            <div class="card-body">
+                <div id="assessmentResults">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4" id="providersSection" style="display: none;">
+    <div class="col-lg-10 mx-auto">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-md me-2"></i>
+                    Recommended Service Providers
+                </h4>
+            </div>
+            <div class="card-body">
+                <div id="providersList">
+                    <!-- Providers will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const questions = [
+    {
+        id: 'sleep_quality',
+        question: 'How would you rate your sleep quality recently?',
+        type: 'radio',
+        options: [
+            { value: 'excellent', label: 'Excellent - I sleep well and feel rested' },
+            { value: 'good', label: 'Good - I generally sleep well' },
+            { value: 'fair', label: 'Fair - My sleep is sometimes disrupted' },
+            { value: 'poor', label: 'Poor - I often have trouble sleeping' },
+            { value: 'very_poor', label: 'Very Poor - I rarely get good sleep' }
+        ]
+    },
+    {
+        id: 'stress_level',
+        question: 'How would you describe your current stress level?',
+        type: 'radio',
+        options: [
+            { value: 'very_low', label: 'Very Low - I feel relaxed and calm' },
+            { value: 'low', label: 'Low - I experience minimal stress' },
+            { value: 'moderate', label: 'Moderate - I have some stress but manage it' },
+            { value: 'high', label: 'High - I feel stressed most of the time' },
+            { value: 'very_high', label: 'Very High - I feel overwhelmed by stress' }
+        ]
+    },
+    {
+        id: 'mood_frequency',
+        question: 'How often do you experience negative emotions (sadness, anxiety, anger)?',
+        type: 'radio',
+        options: [
+            { value: 'rarely', label: 'Rarely - I generally feel positive' },
+            { value: 'sometimes', label: 'Sometimes - I have occasional negative feelings' },
+            { value: 'often', label: 'Often - I frequently feel negative emotions' },
+            { value: 'always', label: 'Always - I constantly struggle with negative emotions' }
+        ]
+    },
+    {
+        id: 'social_support',
+        question: 'How would you rate your social support network?',
+        type: 'radio',
+        options: [
+            { value: 'excellent', label: 'Excellent - I have strong relationships and support' },
+            { value: 'good', label: 'Good - I have some supportive relationships' },
+            { value: 'fair', label: 'Fair - I have limited social support' },
+            { value: 'poor', label: 'Poor - I feel isolated and lack support' }
+        ]
+    },
+    {
+        id: 'energy_level',
+        question: 'How would you describe your energy level throughout the day?',
+        type: 'radio',
+        options: [
+            { value: 'high', label: 'High - I feel energetic and motivated' },
+            { value: 'moderate', label: 'Moderate - I have decent energy levels' },
+            { value: 'low', label: 'Low - I often feel tired and unmotivated' },
+            { value: 'very_low', label: 'Very Low - I struggle to get through the day' }
+        ]
+    },
+    {
+        id: 'coping_mechanisms',
+        question: 'How do you typically cope with difficult situations?',
+        type: 'checkbox',
+        options: [
+            { value: 'exercise', label: 'Exercise or physical activity' },
+            { value: 'meditation', label: 'Meditation or mindfulness' },
+            { value: 'social', label: 'Talking to friends or family' },
+            { value: 'professional', label: 'Seeking professional help' },
+            { value: 'avoidance', label: 'Avoiding the situation' },
+            { value: 'substances', label: 'Using alcohol or other substances' },
+            { value: 'other', label: 'Other methods' }
+        ]
+    }
+];
+
+let currentQuestionIndex = 0;
+let answers = {};
+
+document.addEventListener('DOMContentLoaded', function() {
+    displayQuestion();
+    
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+    document.getElementById('prevBtn').addEventListener('click', previousQuestion);
+    document.getElementById('assessmentForm').addEventListener('submit', submitAssessment);
+});
+
+function displayQuestion() {
+    const question = questions[currentQuestionIndex];
+    const container = document.getElementById('questionContainer');
+    
+    let html = `
+        <div class="mb-4">
+            <h5 class="mb-3">Question ${currentQuestionIndex + 1} of ${questions.length}</h5>
+            <p class="lead">${question.question}</p>
+            <div class="options">
+    `;
+    
+    if (question.type === 'radio') {
+        question.options.forEach(option => {
+            const checked = answers[question.id] === option.value ? 'checked' : '';
+            html += `
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="${question.id}" 
+                           id="${question.id}_${option.value}" value="${option.value}" ${checked}>
+                    <label class="form-check-label" for="${question.id}_${option.value}">
+                        ${option.label}
+                    </label>
+                </div>
+            `;
+        });
+    } else if (question.type === 'checkbox') {
+        question.options.forEach(option => {
+            const checked = answers[question.id] && answers[question.id].includes(option.value) ? 'checked' : '';
+            html += `
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="${question.id}" 
+                           id="${question.id}_${option.value}" value="${option.value}" ${checked}>
+                    <label class="form-check-label" for="${question.id}_${option.value}">
+                        ${option.label}
+                    </label>
+                </div>
+            `;
+        });
+    }
+    
+    html += `
+            </div>
+        </div>
+    `;
+    
+    container.innerHTML = html;
+    
+    // Update button visibility
+    document.getElementById('prevBtn').style.display = currentQuestionIndex === 0 ? 'none' : 'inline-block';
+    document.getElementById('nextBtn').style.display = currentQuestionIndex === questions.length - 1 ? 'none' : 'inline-block';
+    document.getElementById('submitBtn').style.display = currentQuestionIndex === questions.length - 1 ? 'inline-block' : 'none';
+}
+
+function nextQuestion() {
+    if (saveCurrentAnswer()) {
+        currentQuestionIndex++;
+        displayQuestion();
+    }
+}
+
+function previousQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        displayQuestion();
+    }
+}
+
+function saveCurrentAnswer() {
+    const question = questions[currentQuestionIndex];
+    const inputs = document.querySelectorAll(`input[name="${question.id}"]`);
+    
+    if (question.type === 'radio') {
+        const selected = document.querySelector(`input[name="${question.id}"]:checked`);
+        if (!selected) {
+            alert('Please select an option before continuing.');
+            return false;
+        }
+        answers[question.id] = selected.value;
+    } else if (question.type === 'checkbox') {
+        const selected = Array.from(inputs).filter(input => input.checked).map(input => input.value);
+        answers[question.id] = selected;
+    }
+    
+    return true;
+}
+
+function submitAssessment(e) {
+    e.preventDefault();
+    
+    if (!saveCurrentAnswer()) {
+        return;
+    }
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+    submitBtn.disabled = true;
+    
+    fetch('/api/assessment', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            answers: answers
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        displayResults(data);
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while processing your assessment.');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+}
+
+function displayResults(data) {
+    const resultsSection = document.getElementById('resultsSection');
+    const providersSection = document.getElementById('providersSection');
+    const resultsContainer = document.getElementById('assessmentResults');
+    const providersContainer = document.getElementById('providersList');
+    
+    // Display assessment results
+    let resultsHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <div class="text-center mb-4">
+                    <div class="display-4 mb-2">
+                        ${getUrgencyIcon(data.urgency)}
+                    </div>
+                    <h5 class="text-${getUrgencyColor(data.urgency)}">${data.urgency.charAt(0).toUpperCase() + data.urgency.slice(1)} Priority</h5>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h6>Recommendations:</h6>
+                <ul class="list-unstyled">
+                    ${data.recommendations.map(rec => `<li><i class="fas fa-check text-success me-2"></i>${rec}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+    `;
+    
+    resultsContainer.innerHTML = resultsHTML;
+    resultsSection.style.display = 'block';
+    
+    // Display service providers
+    if (data.providers && data.providers.length > 0) {
+        let providersHTML = `
+            <p class="mb-4">Based on your assessment, here are some professionals who can help:</p>
+            <div class="row">
+        `;
+        
+        data.providers.forEach(provider => {
+            providersHTML += `
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title">${provider.name}</h6>
+                            <p class="card-text text-muted">${provider.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted">Specialization: ${provider.specialization.replace('_', ' ')}</small><br>
+                                    <small class="text-muted">Rating: ${provider.rating}/5.0</small>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="connectProvider(${provider.id})">
+                                    <i class="fas fa-envelope me-1"></i>Connect
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        providersHTML += `
+            </div>
+        `;
+        
+        providersContainer.innerHTML = providersHTML;
+        providersSection.style.display = 'block';
+    }
+    
+    // Scroll to results
+    resultsSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function getUrgencyIcon(urgency) {
+    switch(urgency) {
+        case 'high': return '🚨';
+        case 'medium': return '⚠️';
+        case 'low': return '✅';
+        default: return 'ℹ️';
+    }
+}
+
+function getUrgencyColor(urgency) {
+    switch(urgency) {
+        case 'high': return 'danger';
+        case 'medium': return 'warning';
+        case 'low': return 'success';
+        default: return 'info';
+    }
+}
+
+function connectProvider(providerId) {
+    const requestType = prompt('What type of support are you looking for? (e.g., "Initial consultation", "Therapy session", "Wellness coaching")');
+    const description = prompt('Please describe your specific needs or concerns:');
+    
+    if (!requestType || !description) {
+        alert('Please provide both request type and description.');
+        return;
+    }
+    
+    fetch('/api/connect-provider', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            provider_id: providerId,
+            request_type: requestType,
+            description: description
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Connection request sent successfully! The provider will contact you soon.');
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while sending your request.');
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,438 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing & Payment Plans - Wellness Check{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="min-height: 60vh;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Pricing & Payment Plans</h1>
+            <p class="hero-subtitle">Affordable mental health care options designed to fit your needs and budget</p>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Overview -->
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">Transparent, Affordable Pricing</h2>
+                <p class="section-subtitle">We believe that quality mental health care should be accessible to everyone. Our pricing is transparent and designed to provide value while maintaining the highest standards of care.</p>
+                
+                <div class="row g-4 mt-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+                            <h6>No Hidden Fees</h6>
+                            <small class="text-muted">All costs are clearly stated upfront</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <i class="fas fa-credit-card fa-2x text-secondary mb-3"></i>
+                            <h6>Secure Payments</h6>
+                            <small class="text-muted">Powered by Intasend for safe transactions</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <i class="fas fa-handshake fa-2x text-accent mb-3"></i>
+                            <h6>Flexible Plans</h6>
+                            <small class="text-muted">Choose what works best for you</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Plans -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Choose Your Wellness Plan</h2>
+        <p class="section-subtitle">Select the plan that best fits your mental health needs and budget</p>
+        
+        <div class="row g-4 justify-content-center">
+            {% for plan in plans %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm {% if plan.name == 'Comprehensive Care' %}border-primary border-3{% endif %}">
+                    {% if plan.name == 'Comprehensive Care' %}
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <span class="badge bg-accent text-primary">Most Popular</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-body p-4 text-center">
+                        <h4 class="card-title text-primary">{{ plan.name }}</h4>
+                        <p class="text-muted mb-4">{{ plan.description }}</p>
+                        
+                        <div class="mb-4">
+                            <span class="display-6 text-primary">KES {{ "{:,.0f}".format(plan.price) }}</span>
+                            <span class="text-muted">/{{ plan.duration }}</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3">What's Included:</h6>
+                            {% set features = plan.features.split(', ') %}
+                            <ul class="list-unstyled text-start">
+                                {% for feature in features %}
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>{{ feature }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <button class="btn btn-primary btn-lg w-100 mb-2" onclick="selectPlan('{{ plan.name }}', {{ plan.price }})">
+                                <i class="fas fa-credit-card me-2"></i>Choose Plan
+                            </button>
+                            <small class="text-muted">Secure payment via Intasend</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Individual Session Pricing -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Individual Session Rates</h2>
+        <p class="section-subtitle">Pay-per-session options for those who prefer flexibility</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-user fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Individual Therapy</h5>
+                        <div class="mb-3">
+                            <span class="h4 text-primary">KES 3,500</span><br>
+                            <small class="text-muted">per 50-minute session</small>
+                        </div>
+                        <p class="card-text">One-on-one sessions with our licensed therapists for anxiety, depression, trauma, and other mental health concerns.</p>
+                        <button class="btn btn-outline-primary" onclick="selectSession('Individual Therapy', 3500)">
+                            Book Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-users fa-3x text-secondary"></i>
+                        </div>
+                        <h5 class="card-title">Family Therapy</h5>
+                        <div class="mb-3">
+                            <span class="h4 text-primary">KES 5,000</span><br>
+                            <small class="text-muted">per 75-minute session</small>
+                        </div>
+                        <p class="card-text">Family counseling sessions to improve communication, resolve conflicts, and strengthen family bonds.</p>
+                        <button class="btn btn-outline-primary" onclick="selectSession('Family Therapy', 5000)">
+                            Book Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-heart fa-3x text-accent"></i>
+                        </div>
+                        <h5 class="card-title">Couples Therapy</h5>
+                        <div class="mb-3">
+                            <span class="h4 text-primary">KES 4,500</span><br>
+                            <small class="text-muted">per 75-minute session</small>
+                        </div>
+                        <p class="card-text">Relationship counseling to improve communication, build trust, and strengthen your partnership.</p>
+                        <button class="btn btn-outline-primary" onclick="selectSession('Couples Therapy', 4500)">
+                            Book Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-pills fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Psychiatric Consultation</h5>
+                        <div class="mb-3">
+                            <span class="h4 text-primary">KES 6,000</span><br>
+                            <small class="text-muted">per 60-minute session</small>
+                        </div>
+                        <p class="card-text">Psychiatric evaluation and medication management for mental health conditions requiring pharmacological intervention.</p>
+                        <button class="btn btn-outline-primary" onclick="selectSession('Psychiatric Consultation', 6000)">
+                            Book Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Methods -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Secure Payment Options</h2>
+        <p class="section-subtitle">Multiple payment methods for your convenience</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card border-0 bg-primary text-white h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-mobile-alt fa-3x me-3"></i>
+                            <div>
+                                <h5 class="mb-1">Mobile Money</h5>
+                                <p class="mb-0">M-Pesa, Airtel Money, Telkom Pesa</p>
+                            </div>
+                        </div>
+                        <p>Quick and secure mobile money payments through Intasend's trusted platform. Receive instant confirmation for all transactions.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check me-2"></i>Instant payment processing</li>
+                            <li><i class="fas fa-check me-2"></i>Secure transaction encryption</li>
+                            <li><i class="fas fa-check me-2"></i>24/7 payment support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 bg-secondary text-white h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-credit-card fa-3x me-3"></i>
+                            <div>
+                                <h5 class="mb-1">Card Payments</h5>
+                                <p class="mb-0">Visa, Mastercard, American Express</p>
+                            </div>
+                        </div>
+                        <p>Secure credit and debit card payments processed through Intasend's PCI-compliant payment gateway for maximum security.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check me-2"></i>PCI DSS compliant</li>
+                            <li><i class="fas fa-check me-2"></i>Fraud protection</li>
+                            <li><i class="fas fa-check me-2"></i>International cards accepted</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <div class="d-inline-flex align-items-center bg-white p-3 rounded-3 shadow-sm">
+                <img src="/static/images/intasend-logo.png" alt="Intasend" height="40" class="me-3">
+                <div class="text-start">
+                    <h6 class="mb-0">Powered by Intasend</h6>
+                    <small class="text-muted">Kenya's leading payment platform</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Insurance & Corporate -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Insurance & Corporate Plans</h2>
+        <p class="section-subtitle">We work with insurance providers and offer corporate wellness programs</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-shield-alt me-2"></i>Insurance Coverage
+                        </h5>
+                        <p class="card-text">We accept most major insurance plans and can help you verify your coverage before your first session.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>NHIF coverage available</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Private insurance accepted</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Claims assistance</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Pre-authorization support</li>
+                        </ul>
+                        <button class="btn btn-outline-primary" onclick="contactInsurance()">
+                            <i class="fas fa-phone me-2"></i>Verify Coverage
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-building me-2"></i>Corporate Wellness
+                        </h5>
+                        <p class="card-text">Comprehensive mental health programs for organizations looking to support employee well-being and productivity.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Employee assistance programs</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Group therapy sessions</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Wellness workshops</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Bulk pricing available</li>
+                        </ul>
+                        <button class="btn btn-outline-primary" onclick="contactCorporate()">
+                            <i class="fas fa-envelope me-2"></i>Request Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-credit-card me-2"></i>Complete Your Payment
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Order Summary</h6>
+                        <div class="border rounded p-3 mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="orderItem">Service</span>
+                                <span id="orderPrice">KES 0</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total</span>
+                                <span id="orderTotal">KES 0</span>
+                            </div>
+                        </div>
+                        
+                        <h6 class="text-primary">Payment Method</h6>
+                        <div class="mb-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="mpesa" value="mpesa" checked>
+                                <label class="form-check-label" for="mpesa">
+                                    <i class="fas fa-mobile-alt me-2"></i>M-Pesa
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="airtel" value="airtel">
+                                <label class="form-check-label" for="airtel">
+                                    <i class="fas fa-mobile-alt me-2"></i>Airtel Money
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="card" value="card">
+                                <label class="form-check-label" for="card">
+                                    <i class="fas fa-credit-card me-2"></i>Credit/Debit Card
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Contact Information</h6>
+                        <form id="paymentForm">
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-lock me-2"></i>Pay Securely with Intasend
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<section class="section bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="section-title text-white">Ready to Start Your Mental Wellness Journey?</h2>
+        <p class="section-subtitle text-white opacity-75">Choose a plan that fits your needs and take the first step towards better mental health</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('contact') }}" class="btn btn-accent btn-lg">
+                <i class="fas fa-phone me-2"></i>Speak with Us
+            </a>
+            <a href="{{ url_for('services') }}" class="btn btn-outline-accent btn-lg">
+                <i class="fas fa-info-circle me-2"></i>Learn More
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedPlan = null;
+let selectedPrice = 0;
+
+function selectPlan(planName, price) {
+    selectedPlan = planName;
+    selectedPrice = price;
+    showPaymentModal();
+}
+
+function selectSession(sessionName, price) {
+    selectedPlan = sessionName;
+    selectedPrice = price;
+    showPaymentModal();
+}
+
+function showPaymentModal() {
+    document.getElementById('orderItem').textContent = selectedPlan;
+    document.getElementById('orderPrice').textContent = `KES ${selectedPrice.toLocaleString()}`;
+    document.getElementById('orderTotal').textContent = `KES ${selectedPrice.toLocaleString()}`;
+    
+    const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+    modal.show();
+}
+
+function contactInsurance() {
+    window.location.href = "{{ url_for('contact') }}?topic=insurance";
+}
+
+function contactCorporate() {
+    window.location.href = "{{ url_for('contact') }}?topic=corporate";
+}
+
+document.getElementById('paymentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Here you would integrate with Intasend API
+    // For now, we'll show a success message
+    alert('Payment integration with Intasend would be implemented here. This is a demo.');
+    
+    // Close modal
+    bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+});
+</script>
+{% endblock %}

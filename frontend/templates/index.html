@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Wellness Check - Mental Health & Wellness Center{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Your Journey to Mental Wellness Starts Here</h1>
+            <p class="hero-subtitle">Professional mental health care designed for Kenyans, by Kenyans. Experience compassionate, culturally-sensitive therapy and wellness support.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{{ url_for('contact') }}" class="btn btn-accent btn-lg">
+                    <i class="fas fa-calendar me-2"></i>Book Your First Session
+                </a>
+                <a href="{{ url_for('services') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-info-circle me-2"></i>Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Wellness Check -->
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">About Wellness Check</h2>
+                <p class="lead mb-4">We are a leading mental health center in Kenya, dedicated to providing accessible, professional, and culturally-sensitive mental health care to individuals and families.</p>
+                <p class="mb-4">Our team of licensed professionals combines traditional wisdom with modern therapeutic approaches to help you achieve optimal mental wellness. We understand the unique challenges faced by Kenyans and provide tailored solutions that respect our cultural values.</p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="text-center p-3 bg-light rounded">
+                            <h4 class="text-primary mb-1">5000+</h4>
+                            <small class="text-muted">Clients Served</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center p-3 bg-light rounded">
+                            <h4 class="text-primary mb-1">5</h4>
+                            <small class="text-muted">Expert Professionals</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center mb-0">Compassionate Care</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <i class="fas fa-heart fa-4x mb-4 text-primary"></i>
+                        <p class="mb-0">Every client is treated with dignity, respect, and understanding. We believe in the power of human connection and the importance of cultural sensitivity in mental health care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Services -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive mental health care tailored to your needs</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="service-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h5 class="card-title">Individual Therapy</h5>
+                        <p class="card-text">One-on-one sessions with licensed therapists for anxiety, depression, trauma, and other mental health concerns.</p>
+                        <a href="{{ url_for('services') }}" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="card-title">Family & Couples Therapy</h5>
+                        <p class="card-text">Relationship counseling and family therapy to improve communication and strengthen bonds.</p>
+                        <a href="{{ url_for('services') }}" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="service-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h5 class="card-title">AI Mood Journal</h5>
+                        <p class="card-text">Track your emotional well-being with our AI-powered mood journal and sentiment analysis.</p>
+                        <a href="{{ url_for('mood_journal') }}" class="btn btn-outline-primary">Try It Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Wellness Check?</h2>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>Licensed Professionals</h5>
+                    <p>All our therapists are fully licensed and certified mental health professionals.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h5>Cultural Sensitivity</h5>
+                    <p>We understand and respect Kenyan cultural values and traditions.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="service-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h5>Flexible Scheduling</h5>
+                    <p>We offer convenient appointment times to fit your busy schedule.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="text-center">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h5>Online & In-Person</h5>
+                    <p>Choose between traditional in-person sessions or convenient online therapy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Meet Our Expert Team -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Meet Our Expert Team</h2>
+        <p class="section-subtitle">Experienced mental health professionals dedicated to your well-being</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card provider-card">
+                    <div class="provider-image">CM</div>
+                    <h5 class="provider-name">Dr. Charles Mbabu</h5>
+                    <p class="provider-title">Clinical Psychologist</p>
+                    <div class="provider-specialization">Anxiety & Depression</div>
+                    <p class="mb-3">Specializes in cognitive behavioral therapy and trauma treatment.</p>
+                    <a href="{{ url_for('providers') }}" class="btn btn-primary btn-sm">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card provider-card">
+                    <div class="provider-image">MK</div>
+                    <h5 class="provider-name">Dr. Mary Kamatu</h5>
+                    <p class="provider-title">Professional Counselor</p>
+                    <div class="provider-specialization">Family & Couples</div>
+                    <p class="mb-3">Expert in relationship counseling and family dynamics.</p>
+                    <a href="{{ url_for('providers') }}" class="btn btn-primary btn-sm">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card provider-card">
+                    <div class="provider-image">MN</div>
+                    <h5 class="provider-name">Monica Nyatich</h5>
+                    <p class="provider-title">Wellness Coach</p>
+                    <div class="provider-specialization">Life Balance</div>
+                    <p class="mb-3">Helps clients achieve work-life balance and personal growth.</p>
+                    <a href="{{ url_for('providers') }}" class="btn btn-primary btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('providers') }}" class="btn btn-primary btn-lg">View All Team Members</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center mb-0">Ready to Start Your Wellness Journey?</h3>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead mb-4">Take the first step towards better mental health today. Our team is here to support you every step of the way.</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar me-2"></i>Book Consultation
+                    </a>
+                    <a href="{{ url_for('wellness_assessment') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-clipboard-check me-2"></i>Take Assessment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Wellness Check helped me overcome my anxiety and find peace. The therapists are amazing and truly understand our culture."</p>
+                    <h6 class="testimonial-author">- SM, Nairobi</h6>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"My family therapy sessions have brought us closer together. We're communicating better than ever before."</p>
+                    <h6 class="testimonial-author">- JK, Mombasa</h6>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The AI mood journal is incredible! It helps me track my emotions and understand my patterns better."</p>
+                    <h6 class="testimonial-author">- AW, Kisumu</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Service Providers - WellnessConnect{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-gradient-info text-white">
+            <div class="card-body">
+                <h2 class="mb-2">
+                    <i class="fas fa-user-md me-2"></i>
+                    Find Your Wellness Professional
+                </h2>
+                <p class="mb-0">Connect with qualified mental health professionals, counselors, and wellness coaches who can support your journey to better mental health.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center p-3">
+                            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                            <h5>Mental Health Specialists</h5>
+                            <p class="text-muted">Licensed psychologists and psychiatrists specializing in anxiety, depression, and other mental health conditions.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3">
+                            <i class="fas fa-comments fa-3x text-success mb-3"></i>
+                            <h5>Professional Counselors</h5>
+                            <p class="text-muted">Experienced counselors offering therapy for relationships, stress management, and personal growth.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3">
+                            <i class="fas fa-heart fa-3x text-warning mb-3"></i>
+                            <h5>Wellness Coaches</h5>
+                            <p class="text-muted">Certified coaches helping you achieve work-life balance and overall wellness goals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>
+                    Available Service Providers
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if providers %}
+                    <div class="row">
+                        {% for provider in providers %}
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <h5 class="card-title mb-1">{{ provider.name }}</h5>
+                                            <span class="badge bg-primary mb-2">
+                                                {{ provider.specialization.replace('_', ' ').title() }}
+                                            </span>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="text-warning mb-1">
+                                                {% for i in range(5) %}
+                                                    {% if i < provider.rating|int %}
+                                                        <i class="fas fa-star"></i>
+                                                    {% else %}
+                                                        <i class="far fa-star"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <small class="text-muted">{{ "%.1f"|format(provider.rating) }}/5.0</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="card-text text-muted mb-3">{{ provider.description }}</p>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted">
+                                                <i class="fas fa-map-marker-alt me-1"></i>
+                                                {{ provider.location }}
+                                            </small>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted">
+                                                <i class="fas fa-phone me-1"></i>
+                                                {{ provider.contact_phone }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-envelope me-1"></i>
+                                            {{ provider.contact_email }}
+                                        </small>
+                                        <button class="btn btn-primary btn-sm" onclick="connectProvider({{ provider.id }})">
+                                            <i class="fas fa-envelope me-1"></i>
+                                            Connect
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-user-md fa-3x mb-3"></i>
+                        <h5>No Service Providers Available</h5>
+                        <p>We're working on adding more qualified professionals to our network. Please check back soon!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Connection Modal -->
+<div class="modal fade" id="connectionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-envelope me-2"></i>
+                    Connect with Provider
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="connectionForm">
+                    <div class="mb-3">
+                        <label for="requestType" class="form-label">Type of Support Needed</label>
+                        <select class="form-select" id="requestType" required>
+                            <option value="">Select a service type</option>
+                            <option value="initial_consultation">Initial Consultation</option>
+                            <option value="therapy_session">Therapy Session</option>
+                            <option value="counseling">Counseling</option>
+                            <option value="wellness_coaching">Wellness Coaching</option>
+                            <option value="stress_management">Stress Management</option>
+                            <option value="anxiety_depression">Anxiety/Depression Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Describe Your Needs</label>
+                        <textarea class="form-control" id="description" rows="4" 
+                                  placeholder="Please describe your specific concerns, goals, or what you're looking for in a professional..." required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="preferredContact" class="form-label">Preferred Contact Method</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="contactMethod" id="emailContact" value="email" checked>
+                            <label class="form-check-label" for="emailContact">
+                                Email
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="contactMethod" id="phoneContact" value="phone">
+                            <label class="form-check-label" for="phoneContact">
+                                Phone Call
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitConnection()">
+                    <i class="fas fa-paper-plane me-2"></i>Send Request
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedProviderId = null;
+
+function connectProvider(providerId) {
+    selectedProviderId = providerId;
+    const modal = new bootstrap.Modal(document.getElementById('connectionModal'));
+    modal.show();
+}
+
+function submitConnection() {
+    const requestType = document.getElementById('requestType').value;
+    const description = document.getElementById('description').value;
+    const contactMethod = document.querySelector('input[name="contactMethod"]:checked').value;
+    
+    if (!requestType || !description) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    const submitBtn = document.querySelector('#connectionModal .btn-primary');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    submitBtn.disabled = true;
+    
+    fetch('/api/connect-provider', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            provider_id: selectedProviderId,
+            request_type: requestType,
+            description: description,
+            contact_method: contactMethod
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Connection request sent successfully! The provider will contact you soon.');
+            bootstrap.Modal.getInstance(document.getElementById('connectionModal')).hide();
+            document.getElementById('connectionForm').reset();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while sending your request.');
+    })
+    .finally(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+}
+</script>
+{% endblock %}

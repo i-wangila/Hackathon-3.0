@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block title %}Our Team - Wellness Check{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Meet Our Expert Team</h1>
+            <p class="hero-subtitle">Licensed mental health professionals dedicated to your wellness journey</p>
+        </div>
+    </div>
+</section>
+
+<!-- Team Introduction -->
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">Why Choose Our Team?</h2>
+                <p class="section-subtitle">Our professionals combine years of experience with cultural sensitivity to provide the best mental health care for Kenyans.</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h5>Licensed Professionals</h5>
+                        <p>All our therapists are fully licensed and certified with years of clinical experience.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5>Cultural Understanding</h5>
+                        <p>Deep knowledge of Kenyan culture, values, and mental health challenges.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5>Personalized Care</h5>
+                        <p>Tailored treatment plans that respect your individual needs and preferences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Team Members -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Our Mental Health Professionals</h2>
+        
+        <div class="row g-4">
+            <!-- Dr. Charles Mbabu -->
+            <div class="col-lg-6">
+                <div class="card provider-card">
+                    <div class="provider-image">CM</div>
+                    <h5 class="provider-name">Dr. Charles Mbabu</h5>
+                    <p class="provider-title">Clinical Psychologist & Founder</p>
+                    <div class="provider-specialization">Anxiety, Depression, Trauma</div>
+                    <p class="mb-3">Dr. Mbabu is a licensed clinical psychologist with over 15 years of experience. He specializes in cognitive behavioral therapy and trauma treatment, helping clients overcome anxiety, depression, and post-traumatic stress.</p>
+                    <div class="row text-center mb-3">
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">15+</h6>
+                                <small class="text-muted">Years Experience</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">PhD</h6>
+                                <small class="text-muted">Clinical Psychology</small>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Book Session</a>
+                </div>
+            </div>
+            
+            <!-- Dr. Mary Kamatu -->
+            <div class="col-lg-6">
+                <div class="card provider-card">
+                    <div class="provider-image">MK</div>
+                    <h5 class="provider-name">Dr. Mary Kamatu</h5>
+                    <p class="provider-title">Professional Counselor</p>
+                    <div class="provider-specialization">Family & Couples Therapy</div>
+                    <p class="mb-3">Dr. Kamatu specializes in relationship counseling and family therapy. She helps couples improve communication, resolve conflicts, and build stronger, healthier relationships.</p>
+                    <div class="row text-center mb-3">
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">12+</h6>
+                                <small class="text-muted">Years Experience</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">MSc</h6>
+                                <small class="text-muted">Counseling Psychology</small>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Book Session</a>
+                </div>
+            </div>
+            
+            <!-- Monica Nyatich -->
+            <div class="col-lg-6">
+                <div class="card provider-card">
+                    <div class="provider-image">MN</div>
+                    <h5 class="provider-name">Monica Nyatich</h5>
+                    <p class="provider-title">Wellness Coach</p>
+                    <div class="provider-specialization">Life Balance & Mindfulness</div>
+                    <p class="mb-3">Monica helps clients achieve work-life balance, manage stress, and develop mindfulness practices. She specializes in holistic wellness approaches that integrate mind, body, and spirit.</p>
+                    <div class="row text-center mb-3">
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">8+</h6>
+                                <small class="text-muted">Years Experience</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">Certified</h6>
+                                <small class="text-muted">Wellness Coach</small>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Book Session</a>
+                </div>
+            </div>
+            
+            <!-- Dr. Isaac Wangila -->
+            <div class="col-lg-6">
+                <div class="card provider-card">
+                    <div class="provider-image">IW</div>
+                    <h5 class="provider-name">Dr. Isaac Wangila</h5>
+                    <p class="provider-title">Psychiatrist</p>
+                    <div class="provider-specialization">Mental Health & Medication</div>
+                    <p class="mb-3">Dr. Wangila provides psychiatric evaluation and medication management for clients with complex mental health conditions. He works closely with our therapy team to ensure comprehensive care.</p>
+                    <div class="row text-center mb-3">
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">10+</h6>
+                                <small class="text-muted">Years Experience</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">MD</h6>
+                                <small class="text-muted">Psychiatry</small>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Book Session</a>
+                </div>
+            </div>
+            
+            <!-- Grace Wanjiku -->
+            <div class="col-lg-6">
+                <div class="card provider-card">
+                    <div class="provider-image">GW</div>
+                    <h5 class="provider-name">Grace Wanjiku</h5>
+                    <p class="provider-title">Marriage & Family Therapist</p>
+                    <div class="provider-specialization">Family Dynamics & Parenting</div>
+                    <p class="mb-3">Grace specializes in family therapy and parenting support. She helps families navigate challenges, improve communication, and build stronger, more supportive relationships.</p>
+                    <div class="row text-center mb-3">
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">6+</h6>
+                                <small class="text-muted">Years Experience</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded">
+                                <h6 class="text-primary mb-1">MSc</h6>
+                                <small class="text-muted">Family Therapy</small>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Book Session</a>
+                </div>
+            </div>
+            
+            <!-- Join Our Team -->
+            <div class="col-lg-6">
+                <div class="card provider-card">
+                    <div class="provider-image">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h5 class="provider-name">Join Our Team</h5>
+                    <p class="provider-title">We're Growing!</p>
+                    <div class="provider-specialization">Career Opportunities</div>
+                    <p class="mb-3">Are you a licensed mental health professional passionate about helping Kenyans? We're always looking for talented individuals to join our team.</p>
+                    <a href="{{ url_for('contact') }}?topic=careers" class="btn btn-outline-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Areas of Expertise -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Areas of Expertise</h2>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h6>Anxiety & Depression</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-heart-broken"></i>
+                        </div>
+                        <h6>Trauma & PTSD</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h6>Family Therapy</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="service-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h6>Life Balance</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center mb-0">Ready to Work with Our Team?</h3>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead mb-4">Book a consultation with one of our experienced professionals and start your journey to better mental health.</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar me-2"></i>Book Consultation
+                    </a>
+                    <a href="{{ url_for('pricing') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-tags me-2"></i>View Pricing
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

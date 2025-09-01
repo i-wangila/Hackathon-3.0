@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}Mood Journal - WellnessConnect{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-journal-whills me-2"></i>
+                    Daily Mood Journal
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="moodForm">
+                    <div class="mb-3">
+                        <label for="entryText" class="form-label">How are you feeling today?</label>
+                        <textarea class="form-control" id="entryText" rows="5" placeholder="Write about your day, thoughts, feelings, or anything that's on your mind..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Analyze & Save Entry
+                    </button>
+                </form>
+                
+                <div id="analysisResult" class="mt-3" style="display: none;">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-brain me-2"></i>AI Analysis Result:</h6>
+                        <div id="emotionDisplay"></div>
+                        <div id="confidenceScore"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Mood Overview
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <div id="currentMood" class="display-4 mb-2">😊</div>
+                    <h6 id="moodLabel">Positive</h6>
+                    <small class="text-muted">Your current mood trend</small>
+                </div>
+                
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="text-success">
+                            <i class="fas fa-smile fa-2x"></i>
+                        </div>
+                        <small>Positive</small>
+                        <div id="positiveCount">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-warning">
+                            <i class="fas fa-meh fa-2x"></i>
+                        </div>
+                        <small>Neutral</small>
+                        <div id="neutralCount">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-danger">
+                            <i class="fas fa-frown fa-2x"></i>
+                        </div>
+                        <small>Negative</small>
+                        <div id="negativeCount">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    Wellness Tips
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="wellnessTips">
+                    <p class="mb-2"><i class="fas fa-heart text-danger me-2"></i>Practice self-care daily</p>
+                    <p class="mb-2"><i class="fas fa-walking text-success me-2"></i>Take regular breaks</p>
+                    <p class="mb-2"><i class="fas fa-users text-primary me-2"></i>Connect with loved ones</p>
+                    <p class="mb-0"><i class="fas fa-bed text-info me-2"></i>Prioritize good sleep</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    Mood Trends (Last 30 Days)
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="moodChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>
+                    Recent Entries
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="recentEntries">
+                    <!-- Recent entries will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let moodChart;
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadMoodData();
+    loadRecentEntries();
+    
+    document.getElementById('moodForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitMoodEntry();
+    });
+});
+
+function submitMoodEntry() {
+    const entryText = document.getElementById('entryText').value.trim();
+    
+    if (!entryText) {
+        alert('Please write something in your journal entry.');
+        return;
+    }
+    
+    const submitBtn = document.querySelector('#moodForm button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+    submitBtn.disabled = true;
+    
+    fetch('/api/mood-entry', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            entry_text: entryText
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            displayAnalysisResult(data);
+            document.getElementById('entryText').value = '';
+            loadMoodData();
+            loadRecentEntries();
+        } else {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while processing your entry.');
+    })
+    .finally(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+}
+
+function displayAnalysisResult(data) {
+    const resultDiv = document.getElementById('analysisResult');
+    const emotionDisplay = document.getElementById('emotionDisplay');
+    const confidenceScore = document.getElementById('confidenceScore');
+    
+    const emotionEmojis = {
+        'positive': '😊',
+        'neutral': '😐',
+        'negative': '😔'
+    };
+    
+    const emotionColors = {
+        'positive': 'text-success',
+        'neutral': 'text-warning',
+        'negative': 'text-danger'
+    };
+    
+    emotionDisplay.innerHTML = `
+        <span class="${emotionColors[data.emotion]} fw-bold">
+            ${emotionEmojis[data.emotion]} ${data.emotion.charAt(0).toUpperCase() + data.emotion.slice(1)}
+        </span>
+    `;
+    
+    confidenceScore.innerHTML = `
+        <small class="text-muted">
+            Confidence: ${Math.round(data.score * 100)}%
+        </small>
+    `;
+    
+    resultDiv.style.display = 'block';
+    
+    // Hide result after 5 seconds
+    setTimeout(() => {
+        resultDiv.style.display = 'none';
+    }, 5000);
+}
+
+function loadMoodData() {
+    fetch('/api/mood-data')
+    .then(response => response.json())
+    .then(data => {
+        updateMoodChart(data);
+        updateMoodStats(data);
+    })
+    .catch(error => {
+        console.error('Error loading mood data:', error);
+    });
+}
+
+function updateMoodChart(data) {
+    const ctx = document.getElementById('moodChart').getContext('2d');
+    
+    if (moodChart) {
+        moodChart.destroy();
+    }
+    
+    const colors = data.emotions.map(emotion => {
+        switch(emotion) {
+            case 'positive': return '#4CAF50';
+            case 'neutral': return '#FF9800';
+            case 'negative': return '#f44336';
+            default: return '#9E9E9E';
+        }
+    });
+    
+    moodChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: 'Mood Score',
+                data: data.scores,
+                borderColor: '#2196F3',
+                backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 1,
+                    ticks: {
+                        callback: function(value) {
+                            return Math.round(value * 100) + '%';
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+}
+
+function updateMoodStats(data) {
+    const emotionCounts = {
+        positive: 0,
+        neutral: 0,
+        negative: 0
+    };
+    
+    data.emotions.forEach(emotion => {
+        if (emotionCounts.hasOwnProperty(emotion)) {
+            emotionCounts[emotion]++;
+        }
+    });
+    
+    document.getElementById('positiveCount').textContent = emotionCounts.positive;
+    document.getElementById('neutralCount').textContent = emotionCounts.neutral;
+    document.getElementById('negativeCount').textContent = emotionCounts.negative;
+    
+    // Update current mood display
+    const currentMood = document.getElementById('currentMood');
+    const moodLabel = document.getElementById('moodLabel');
+    
+    if (data.emotions.length > 0) {
+        const latestEmotion = data.emotions[data.emotions.length - 1];
+        const moodEmojis = {
+            'positive': '😊',
+            'neutral': '😐',
+            'negative': '😔'
+        };
+        const moodLabels = {
+            'positive': 'Positive',
+            'neutral': 'Neutral',
+            'negative': 'Negative'
+        };
+        
+        currentMood.textContent = moodEmojis[latestEmotion];
+        moodLabel.textContent = moodLabels[latestEmotion];
+    }
+}
+
+function loadRecentEntries() {
+    fetch('/api/mood-data')
+    .then(response => response.json())
+    .then(data => {
+        const entriesContainer = document.getElementById('recentEntries');
+        
+        if (data.labels.length === 0) {
+            entriesContainer.innerHTML = `
+                <div class="text-center text-muted">
+                    <i class="fas fa-journal-whills fa-3x mb-3"></i>
+                    <p>No journal entries yet. Start writing to see your mood history!</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let entriesHTML = '';
+        for (let i = 0; i < Math.min(5, data.labels.length); i++) {
+            const emotion = data.emotions[i];
+            const date = data.labels[i];
+            const score = Math.round(data.scores[i] * 100);
+            
+            const emotionIcon = {
+                'positive': 'fas fa-smile text-success',
+                'neutral': 'fas fa-meh text-warning',
+                'negative': 'fas fa-frown text-danger'
+            }[emotion] || 'fas fa-question text-muted';
+            
+            entriesHTML += `
+                <div class="d-flex align-items-center p-3 border-bottom">
+                    <div class="me-3">
+                        <i class="${emotionIcon} fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">${date}</h6>
+                        <small class="text-muted">Mood: ${emotion.charAt(0).toUpperCase() + emotion.slice(1)} (${score}% confidence)</small>
+                    </div>
+                </div>
+            `;
+        }
+        
+        entriesContainer.innerHTML = entriesHTML;
+    })
+    .catch(error => {
+        console.error('Error loading recent entries:', error);
+    });
+}
+</script>
+{% endblock %}
